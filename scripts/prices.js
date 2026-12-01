@@ -315,6 +315,12 @@ export function registerPrices() {
 			onChange: onRatesChanged
 		});
 	}
+	game.settings.register(MODULE_ID, "halfPlateMigrated", {
+		scope: "world",
+		config: false,
+		type: Boolean,
+		default: false
+	});
 	game.settings.register(MODULE_ID, "legacyPricesMigrated", {
 		scope: "world",
 		config: false,
@@ -379,6 +385,31 @@ export function registerPrices() {
 }
 
 /**
+ * Once, 2026-11-14: the old Full Plate armors became Half Plate (same stats, cheaper) and a new Full Plate with one more
+ * armor slot took their name and price. Copies of the old armor in the sidebar, on actors and on unlinked tokens are
+ * renamed to Half Plate and get its price; the compendiums were changed by hand.
+ */
+const HALF_PLATE_RENAMES = [
+	["Full Plate Armor", "Half Plate Armor", 115],
+	["Improved Full Plate Armor", "Improved Half Plate Armor", 230],
+	["Advanced Full Plate Armor", "Advanced Half Plate Armor", 460],
+	["Legendary Full Plate Armor", "Legendary Half Plate Armor", 1380]
+];
+
+async function migrateHalfPlate() {
+	const byKey = new Map(HALF_PLATE_RENAMES.map(([from, to, price]) => [nameKey("armor", from), { to, price }]));
+	const collectUpdates = items => items
+		.filter(item => item.type === "armor" && byKey.has(nameKey("armor", item.name)))
+		.map(item => {
+			const { to, price } = byKey.get(nameKey("armor", item.name));
+			const hb = /\(hb\)\s*$/i.test(item.name) ? " (HB)" : "";
+			return { _id: item._id ?? item.id, name: `${to}${hb}`, [PRICE_PATH]: price };
+		});
+	const count = await updateWorldItems(collectUpdates);
+	console.log(`${MODULE_ID} | Half Plate: ${count} old Full Plate armor copies renamed`);
+}
+
+/**
  * GM-only world upkeep on ready: one-time migrations, the HB compendiums and loot tables, and the price table.
  * Every step is idempotent, so running it again only fills what is missing.
  */
@@ -386,6 +417,10 @@ export async function preparePricesWorld() {
 	if (!game.settings.get(MODULE_ID, "legacyPricesMigrated")) {
 		await migrateLegacyPrices();
 		await game.settings.set(MODULE_ID, "legacyPricesMigrated", true);
+	}
+	if (!game.settings.get(MODULE_ID, "halfPlateMigrated")) {
+		await migrateHalfPlate();
+		await game.settings.set(MODULE_ID, "halfPlateMigrated", true);
 	}
 	let createdItemPacks = [];
 	if (!game.settings.get(MODULE_ID, "hbCompendiumsCreated")) {

@@ -99,24 +99,56 @@
 			"source": "960 с"
 		},
 		{
-			"pack": "daggerheart.armors",
+			"pack": "mist-age-hb-items.armors-hb",
 			"id": "UdUJNa31WxFW2noa",
+			"name": "Half Plate Armor",
+			"type": "armor",
+			"price": 115,
+			"source": "115 с"
+		},
+		{
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "9f7RozpPTqrzJS1m",
+			"name": "Improved Half Plate Armor",
+			"type": "armor",
+			"price": 230,
+			"source": "230 с"
+		},
+		{
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "crIbCb9NZ4K0VpoU",
+			"name": "Advanced Half Plate Armor",
+			"type": "armor",
+			"price": 460,
+			"source": "460 с"
+		},
+		{
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "SXWjUR2aUR6bYvdl",
+			"name": "Legendary Half Plate Armor",
+			"type": "armor",
+			"price": 1380,
+			"source": "1380 с"
+		},
+		{
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "ntuZdYRsCZryMaNk",
 			"name": "Full Plate Armor",
 			"type": "armor",
 			"price": 150,
 			"source": "150 с"
 		},
 		{
-			"pack": "daggerheart.armors",
-			"id": "9f7RozpPTqrzJS1m",
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "Kgf2iUrGeyJwwUNu",
 			"name": "Improved Full Plate Armor",
 			"type": "armor",
 			"price": 300,
 			"source": "300 с"
 		},
 		{
-			"pack": "daggerheart.armors",
-			"id": "crIbCb9NZ4K0VpoU",
+			"pack": "mist-age-hb-items.armors-hb",
+			"id": "kecNDfrjeDiMLjF2",
 			"name": "Advanced Full Plate Armor",
 			"type": "armor",
 			"price": 600,
@@ -124,7 +156,7 @@
 		},
 		{
 			"pack": "mist-age-hb-items.armors-hb",
-			"id": "SXWjUR2aUR6bYvdl",
+			"id": "BoqaEG1H6bQlSIlk",
 			"name": "Legendary Full Plate Armor",
 			"type": "armor",
 			"price": 1800,
@@ -369,6 +401,70 @@
 			"type": "weapon",
 			"price": 72,
 			"source": "72"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "813nH6tqOjBEvJMV",
+			"name": "Scimitar",
+			"type": "weapon",
+			"price": 5,
+			"source": "as Cutlass"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "833yZWe1aJGxUH0M",
+			"name": "Improved Scimitar",
+			"type": "weapon",
+			"price": 10,
+			"source": "as Cutlass"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "4maJHuMTgjBHX1Ij",
+			"name": "Advanced Scimitar",
+			"type": "weapon",
+			"price": 24,
+			"source": "as Cutlass"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "EsFsgaEUdJJRCklS",
+			"name": "Legendary Scimitar",
+			"type": "weapon",
+			"price": 72,
+			"source": "as Cutlass"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "OLQKqd8ElXlWe507",
+			"name": "Saber",
+			"type": "weapon",
+			"price": 5,
+			"source": "as Scimitar"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "vSTIwZRi5rkCvglI",
+			"name": "Improved Saber",
+			"type": "weapon",
+			"price": 10,
+			"source": "as Scimitar"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "y54IfHA8nvbAcfR9",
+			"name": "Advanced Saber",
+			"type": "weapon",
+			"price": 24,
+			"source": "as Scimitar"
+		},
+		{
+			"pack": "mist-age-hb-items.weapons-hb",
+			"id": "T2SiiZyVmWFOoRtT",
+			"name": "Legendary Saber",
+			"type": "weapon",
+			"price": 72,
+			"source": "as Scimitar"
 		},
 		{
 			"pack": "daggerheart.weapons",
